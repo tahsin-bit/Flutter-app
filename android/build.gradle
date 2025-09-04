@@ -1,0 +1,31 @@
+buildscript {
+    repositories {
+        google()
+        mavenCentral()
+    }
+    dependencies {
+        // এই লাইনটি Android Gradle Plugin (AGP) এর সংস্করণ সেট করে।
+        // আপনার ত্রুটি সমাধানের জন্য এটি 8.6.0 এ আপডেট করা হয়েছে।
+        classpath 'com.android.tools.build:gradle:8.6.0'
+        // এখানে আপনার অন্যান্য buildscript dependencies থাকতে পারে, যদি থাকে।
+    }
+}
+
+allprojects {
+    repositories {
+        google()
+        mavenCentral()
+    }
+}
+
+rootProject.buildDir = '../build'
+subprojects {
+    project.buildDir = "${rootProject.buildDir}/${project.name}"
+}
+subprojects {
+    project.evaluationDependsOn(':app')
+}
+
+tasks.register("clean", Delete) {
+    delete rootProject.buildDir
+}
